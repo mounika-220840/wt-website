@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Effects</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .effect-demo-box {
+            width: 120px;
+            height: 90px;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 13px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        #moveBox {
+            width: 70px;
+            height: 70px;
+            background-color: #dc3545;
+            border-radius: 5px;
+            position: relative;
+            left: 0;
+            margin: 10px 0;
+        }
+
+        #opacityBox {
+            width: 120px;
+            height: 80px;
+            background-color: #28a745;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+
+        #resizeBox {
+            width: 80px;
+            height: 80px;
+            background-color: #6f42c1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+
+        #delayBox {
+            width: 100px;
+            height: 70px;
+            background-color: #fd7e14;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="selectors.html">Selectors</a>
+        <a href="attributes.html">Attributes</a>
+        <a href="events.html">Events</a>
+        <a href="style.html">Style</a>
+        <a href="traversing.html">Traversing</a>
+        <a href="effects.html">Effects</a>
+    </nav>
+
+    <h1>jQuery Effects & Animation</h1>
+    <hr>
+
+    <!-- ===== BASIC EFFECTS ===== -->
+    <div class="section">
+        <h2>1. Basic Effects - show(), hide(), toggle()</h2>
+
+        <div id="basicBox" class="effect-demo-box">I am visible!</div>
+
+        <button class="btn-blue" onclick="$('#basicBox').show(500)">show(500ms)</button>
+        <button class="btn-red" onclick="$('#basicBox').hide(500)">hide(500ms)</button>
+        <button class="btn-green" onclick="$('#basicBox').toggle(500)">toggle(500ms)</button>
+        <button class="btn-orange" onclick="$('#basicBox').show('fast')">show('fast')</button>
+        <button class="btn-purple" onclick="$('#basicBox').hide('slow')">hide('slow')</button>
+    </div>
+
+    <hr>
+
+    <!-- ===== FADE EFFECTS ===== -->
+    <div class="section">
+        <h2>2. Fade Effects</h2>
+
+        <div id="fadeBox" class="effect-demo-box" style="background-color:#17a2b8;">Fade Box</div>
+
+        <!-- fadeIn -->
+        <button class="btn-blue" onclick="$('#fadeBox').fadeIn(800)">fadeIn()</button>
+        <!-- fadeOut -->
+        <button class="btn-red" onclick="$('#fadeBox').fadeOut(800)">fadeOut()</button>
+        <!-- fadeToggle -->
+        <button class="btn-green" onclick="$('#fadeBox').fadeToggle(600)">fadeToggle()</button>
+        <!-- fadeTo - fade to specific opacity -->
+        <button class="btn-orange" onclick="$('#fadeBox').fadeTo(800, 0.3)">fadeTo(0.3 opacity)</button>
+        <button class="btn-purple" onclick="$('#fadeBox').fadeTo(400, 1)">fadeTo(full opacity)</button>
+    </div>
+
+    <hr>
+
+    <!-- ===== SLIDE EFFECTS ===== -->
+    <div class="section">
+        <h2>3. Slide Effects</h2>
+
+        <div id="slideBox" class="effect-demo-box" style="background-color:#e83e8c;">Slide Box</div>
+
+        <!-- slideDown -->
+        <button class="btn-blue" onclick="$('#slideBox').slideDown(600)">slideDown()</button>
+        <!-- slideUp -->
+        <button class="btn-red" onclick="$('#slideBox').slideUp(600)">slideUp()</button>
+        <!-- slideToggle -->
+        <button class="btn-green" onclick="$('#slideBox').slideToggle(600)">slideToggle()</button>
+
+        <br><br>
+        <h3>Accordion Example using slideToggle</h3>
+
+        <div id="accordionHeader" style="background:#007bff; color:white; padding:10px; cursor:pointer; border-radius:5px;">
+            Click to expand/collapse ▼
+        </div>
+        <div id="accordionBody" style="display:none; background:#e9ecef; padding:15px; border:1px solid #ccc; border-radius:0 0 5px 5px;">
+            <p>This content is shown/hidden using slideToggle()</p>
+            <p>This is a simple accordion made with jQuery!</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- ===== CUSTOM ANIMATION ===== -->
+    <div class="section">
+        <h2>4. Custom Animation - animate()</h2>
+
+        <h3>Move Box horizontally</h3>
+        <div id="moveBox"></div>
+        <button class="btn-blue" id="moveRight">Move Right (animate)</button>
+        <button class="btn-red" id="moveLeft">Move Left (animate)</button>
+
+        <br>
+        <h3>Change Opacity</h3>
+        <div id="opacityBox">Opacity Box</div>
+        <button class="btn-blue" id="fadeHalf">Fade to 50%</button>
+        <button class="btn-green" id="fadeFullAnim">Fade to 100%</button>
+
+        <br>
+        <h3>Resize Element</h3>
+        <div id="resizeBox">Resize me</div>
+        <button class="btn-blue" id="growBox">Grow (animate)</button>
+        <button class="btn-red" id="shrinkBox">Shrink (animate)</button>
+    </div>
+
+    <hr>
+
+    <!-- ===== ANIMATION CONTROL ===== -->
+    <div class="section">
+        <h2>5. Animation Control Methods</h2>
+        <p>stop(), finish(), delay(), queue(), dequeue(), clearQueue()</p>
+
+        <div id="controlBox" style="width:80px; height:80px; background:#fd7e14; border-radius:5px; position:relative; left:0; margin:10px 0;"></div>
+
+        <button class="btn-blue" id="startAnim">Start Long Animation</button>
+        <button class="btn-red" id="stopAnim">stop() - stop current</button>
+        <button class="btn-green" id="finishAnim">finish() - jump to end</button>
+        <button class="btn-purple" id="clearAnim">clearQueue() - clear all queued</button>
+
+        <br><br>
+        <h3>delay() Example</h3>
+        <div id="delayBox">Delayed!</div>
+        <button class="btn-blue" id="delayBtn">Show after 2 seconds (delay)</button>
+        <p style="font-size:13px; color:gray;">Uses: fadeIn().delay(2000).fadeOut()</p>
+
+        <br>
+        <h3>queue() and dequeue() Example</h3>
+        <div id="queueBox" style="width:80px; height:80px; background:#17a2b8; border-radius:5px; position:relative; left:0; margin:10px 0;"></div>
+        <button class="btn-blue" id="queueBtn">Run Queue Animation</button>
+        <div id="queueLog" style="background:#222; color:#00ff88; font-family:monospace; font-size:12px; padding:8px; margin-top:8px; border-radius:5px; min-height:40px;">queue log here</div>
+    </div>
+
+    <hr>
+    <p style="text-align:center; color:gray; font-size:13px;">jQuery Lab - Effects Page</p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+
+    // ---- accordion ----
+    $("#accordionHeader").click(function(){
+        $("#accordionBody").slideToggle(400);
+    });
+
+
+    // ---- animate() - move box ----
+    $("#moveRight").click(function(){
+        $("#moveBox").animate({ left: "300px" }, 800);
+    });
+
+    $("#moveLeft").click(function(){
+        $("#moveBox").animate({ left: "0px" }, 800);
+    });
+
+
+    // ---- animate() - opacity ----
+    $("#fadeHalf").click(function(){
+        $("#opacityBox").animate({ opacity: 0.5 }, 600);
+    });
+
+    $("#fadeFullAnim").click(function(){
+        $("#opacityBox").animate({ opacity: 1 }, 600);
+    });
+
+
+    // ---- animate() - resize ----
+    $("#growBox").click(function(){
+        $("#resizeBox").animate({
+            width: "180px",
+            height: "180px",
+            fontSize: "18px"
+        }, 700);
+    });
+
+    $("#shrinkBox").click(function(){
+        $("#resizeBox").animate({
+            width: "80px",
+            height: "80px",
+            fontSize: "12px"
+        }, 700);
+    });
+
+
+    // ---- animation control ----
+
+    $("#startAnim").click(function(){
+        // long animation so we can test stop/finish
+        $("#controlBox").animate({ left: "400px" }, 3000)
+                        .animate({ left: "0px" }, 3000);
+    });
+
+    // stop() - stops current animation, keeps queued ones
+    $("#stopAnim").click(function(){
+        $("#controlBox").stop();
+    });
+
+    // finish() - completes current animation immediately
+    $("#finishAnim").click(function(){
+        $("#controlBox").finish();
+    });
+
+    // clearQueue() - removes all queued animations
+    $("#clearAnim").click(function(){
+        $("#controlBox").clearQueue();
+        $("#controlBox").stop();
+    });
+
+
+    // ---- delay() ----
+    $("#delayBtn").click(function(){
+        // show, wait 2 seconds, then hide
+        $("#delayBox").fadeIn(400).delay(2000).fadeOut(400);
+    });
+
+
+    // ---- queue() and dequeue() ----
+    $("#queueBtn").click(function(){
+        var $box = $("#queueBox");
+        $("#queueLog").text("Starting queue...");
+
+        // adding steps to the queue
+        $box.animate({ left: "200px" }, 800, function(){
+            $("#queueLog").append("\nStep 1 done - moved right");
+        });
+
+        // add custom function to queue using queue()
+        $box.queue(function(next){
+            $("#queueLog").append("\nStep 2 - queue() custom step running");
+            $(this).css("background-color", "#dc3545");
+            next(); // must call next() to continue queue = dequeue
+        });
+
+        $box.animate({ left: "0px" }, 800, function(){
+            $("#queueLog").append("\nStep 3 done - moved back left");
+        });
+
+        $box.queue(function(next){
+            $("#queueLog").append("\nAll done! dequeue() called automatically by next()");
+            $(this).css("background-color", "#17a2b8");
+            next();
+        });
+    });
+
+</script>
+
+</body>
+</html>

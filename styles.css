@@ -1,0 +1,185 @@
+/* my css file for jquery lab */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f0f0f0;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+}
+
+h2 {
+    color: #555;
+    margin-top: 20px;
+}
+
+h3 {
+    color: #666;
+}
+
+p {
+    margin: 5px 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* nav bar */
+nav {
+    background-color: #333;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: yellow;
+}
+
+/* buttons */
+button {
+    padding: 8px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn-blue { background-color: #007bff; color: white; }
+.btn-green { background-color: #28a745; color: white; }
+.btn-red { background-color: #dc3545; color: white; }
+.btn-orange { background-color: #fd7e14; color: white; }
+.btn-purple { background-color: #6f42c1; color: white; }
+
+button:hover {
+    opacity: 0.85;
+}
+
+/* demo boxes */
+.box {
+    width: 100px;
+    height: 100px;
+    background-color: #007bff;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.box2 {
+    width: 120px;
+    height: 80px;
+    background-color: #28a745;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+/* output area */
+#output {
+    background-color: #e9ecef;
+    padding: 10px;
+    border-left: 4px solid #007bff;
+    margin-top: 10px;
+    min-height: 30px;
+    font-size: 14px;
+}
+
+.highlight { background-color: yellow; font-weight: bold; }
+.hidden { display: none; }
+
+/* traversal demo */
+.grand-parent {
+    background-color: #ffeeba;
+    padding: 10px;
+    border: 2px solid #ffc107;
+    margin: 10px 0;
+}
+
+.parent-div {
+    background-color: #d4edda;
+    padding: 10px;
+    border: 2px solid #28a745;
+    margin: 10px;
+}
+
+.child-div {
+    background-color: #cce5ff;
+    padding: 8px;
+    border: 2px solid #007bff;
+    margin: 8px;
+}
+
+/* animation box */
+#animate-box {
+    width: 80px;
+    height: 80px;
+    background-color: #dc3545;
+    position: relative;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+/* inputs */
+input[type="text"], input[type="email"], textarea {
+    padding: 7px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+    font-size: 14px;
+    margin: 5px;
+}
+
+/* table */
+table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+table, th, td { border: 1px solid #ccc; }
+th, td { padding: 8px 12px; text-align: left; }
+th { background-color: #007bff; color: white; }
+tr:nth-child(even) { background-color: #f2f2f2; }
+
+hr { border: none; border-top: 1px solid #ddd; margin: 20px 0; }
+
+.section {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+}
+
+/* style.html classes */
+.bold-text { font-weight: bold; }
+.red-text { color: red; }
+.green-bg { background-color: lightgreen; }
+.big-font { font-size: 22px; }
+
+.hover-box {
+    background-color: lightblue;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 4px;
+    cursor: pointer;
+}

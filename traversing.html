@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Traversing</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* colors to show selected elements */
+        .sel-parent { background-color: #ffc107 !important; border-color: #e0a800 !important; }
+        .sel-child { background-color: #17a2b8 !important; color: white !important; border-color: #117a8b !important; }
+        .sel-sibling { background-color: #dc3545 !important; color: white !important; border-color: #c82333 !important; }
+        .sel-found { background-color: #28a745 !important; color: white !important; border-color: #1e7e34 !important; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="selectors.html">Selectors</a>
+        <a href="attributes.html">Attributes</a>
+        <a href="events.html">Events</a>
+        <a href="style.html">Style</a>
+        <a href="traversing.html">Traversing</a>
+        <a href="effects.html">Effects</a>
+    </nav>
+
+    <h1>jQuery DOM Traversing</h1>
+    <p style="text-align:center; color:gray;">Navigate through the DOM using jQuery traversal methods</p>
+    <hr>
+
+    <!-- DOM STRUCTURE FOR DEMO -->
+    <div class="section">
+        <h3>DOM Structure used for demos:</h3>
+        <p style="font-size:13px; color:gray;">Yellow = parent selected | Blue = child selected | Red = sibling selected | Green = found element</p>
+
+        <div id="grandParent" class="grand-parent">
+            <strong>Grand Parent div</strong>
+
+            <div id="parentOne" class="parent-div">
+                <strong>Parent 1</strong>
+                <div id="child1" class="child-div">Child 1</div>
+                <div id="child2" class="child-div">Child 2</div>
+                <div id="child3" class="child-div">
+                    Child 3
+                    <span id="grandChild1" style="display:block; background:#fce4ec; border:1px solid pink; padding:4px; margin:4px 0; border-radius:4px;">
+                        Grand Child 1 (inside child 3)
+                    </span>
+                    <span id="grandChild2" style="display:block; background:#fce4ec; border:1px solid pink; padding:4px; margin:4px 0; border-radius:4px;">
+                        Grand Child 2 (inside child 3)
+                    </span>
+                </div>
+            </div>
+
+            <div id="parentTwo" class="parent-div">
+                <strong>Parent 2</strong>
+                <div id="child4" class="child-div">Child 4</div>
+                <div id="child5" class="child-div">Child 5</div>
+                <p id="paraInParent2" style="padding:6px; border:1px solid #ccc; background:#fff; border-radius:4px; margin:4px 0;">Paragraph in Parent 2</p>
+            </div>
+
+        </div>
+
+        <button class="btn-red" id="resetAll" style="margin-top:10px;">Reset All Highlights</button>
+    </div>
+
+    <hr>
+
+    <!-- ===== PARENT TRAVERSAL ===== -->
+    <div class="section">
+        <h2>1. Parent Traversal</h2>
+
+        <button class="btn-blue" id="btnParent">parent() of child1</button>
+        <button class="btn-green" id="btnParents">parents() of grandChild1</button>
+        <button class="btn-orange" id="btnParentsUntil">parentsUntil(grandParent) of grandChild1</button>
+
+        <div id="output_parent" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #007bff; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+
+    <!-- ===== CHILDREN TRAVERSAL ===== -->
+    <div class="section">
+        <h2>2. Children Traversal</h2>
+
+        <button class="btn-blue" id="btnChildren">children() of parentOne</button>
+        <button class="btn-green" id="btnFind">find() all spans in grandParent</button>
+
+        <div id="output_children" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #28a745; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+
+    <!-- ===== SIBLING TRAVERSAL ===== -->
+    <div class="section">
+        <h2>3. Sibling Traversal</h2>
+
+        <button class="btn-blue" id="btnSiblings">siblings() of child2</button>
+        <button class="btn-green" id="btnNext">next() of child1</button>
+        <button class="btn-red" id="btnNextAll">nextAll() of child1</button>
+        <button class="btn-orange" id="btnNextUntil">nextUntil(child3) from child1</button>
+        <button class="btn-purple" id="btnPrev">prev() of child3</button>
+        <button class="btn-blue" id="btnPrevAll">prevAll() of child3</button>
+        <button class="btn-green" id="btnPrevUntil">prevUntil(child1) from child3</button>
+
+        <div id="output_sibling" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #dc3545; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+
+    <!-- ===== FILTERING METHODS ===== -->
+    <div class="section">
+        <h2>4. Filtering Methods</h2>
+        <p>These work on a set of matched elements</p>
+
+        <ul id="filterUl" style="list-style:none; padding:0;">
+            <li style="padding:6px; border:1px solid #ccc; margin:3px 0; border-radius:4px; background:#fff;">List Item 1</li>
+            <li style="padding:6px; border:1px solid #ccc; margin:3px 0; border-radius:4px; background:#fff;">List Item 2</li>
+            <li style="padding:6px; border:1px solid #ccc; margin:3px 0; border-radius:4px; background:#fff;" class="special">List Item 3 (class=special)</li>
+            <li style="padding:6px; border:1px solid #ccc; margin:3px 0; border-radius:4px; background:#fff;">List Item 4</li>
+            <li style="padding:6px; border:1px solid #ccc; margin:3px 0; border-radius:4px; background:#fff;" class="special">List Item 5 (class=special)</li>
+        </ul>
+
+        <button class="btn-blue" onclick="$('#filterUl li').first().addClass('sel-found'); $('#output_filter').text('first() - selected first li')">first()</button>
+        <button class="btn-green" onclick="$('#filterUl li').last().addClass('sel-found'); $('#output_filter').text('last() - selected last li')">last()</button>
+        <button class="btn-red" onclick="$('#filterUl li').eq(2).addClass('sel-found'); $('#output_filter').text('eq(2) - selected li at index 2')">eq(2)</button>
+        <button class="btn-orange" onclick="$('#filterUl li').filter('.special').addClass('sel-found'); $('#output_filter').text('filter(.special) - only special class items')">filter('.special')</button>
+        <button class="btn-purple" onclick="$('#filterUl li').not('.special').addClass('sel-found'); $('#output_filter').text('not(.special) - items without special class')">not('.special')</button>
+        <button class="btn-red" onclick="$('#filterUl li').removeClass('sel-found'); $('#output_filter').text('Reset')">Reset</button>
+
+        <div id="output_filter" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #6f42c1; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+    <p style="text-align:center; color:gray; font-size:13px;">jQuery Lab - Traversing Page</p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+
+    // reset all highlights
+    $("#resetAll").click(function(){
+        $(".grand-parent, .parent-div, .child-div, span, p").removeClass("sel-parent sel-child sel-sibling sel-found");
+        $("#output_parent, #output_children, #output_sibling").text("Reset done");
+    });
+
+
+    // ---- PARENT TRAVERSAL ----
+
+    // parent() - direct parent
+    $("#btnParent").click(function(){
+        $("#child1").parent().addClass("sel-parent");
+        $("#output_parent").text("parent() of #child1 = selected its direct parent (parentOne)");
+    });
+
+    // parents() - all ancestors
+    $("#btnParents").click(function(){
+        $("#grandChild1").parents().addClass("sel-parent");
+        $("#output_parent").text("parents() of #grandChild1 = all ancestors highlighted (child3, parentOne, grandParent, body...)");
+    });
+
+    // parentsUntil() - ancestors up to but not including given selector
+    $("#btnParentsUntil").click(function(){
+        $("#grandChild1").parentsUntil("#grandParent").addClass("sel-parent");
+        $("#output_parent").text("parentsUntil(#grandParent) - selected parents between grandChild1 and grandParent (not including grandParent itself)");
+    });
+
+
+    // ---- CHILDREN TRAVERSAL ----
+
+    // children() - direct children only
+    $("#btnChildren").click(function(){
+        $("#parentOne").children().addClass("sel-child");
+        $("#output_children").text("children() of #parentOne - highlighted only direct children (child1, child2, child3)");
+    });
+
+    // find() - all descendants matching selector
+    $("#btnFind").click(function(){
+        $("#grandParent").find("span").addClass("sel-found");
+        $("#output_children").text("find('span') in #grandParent - found all span descendants");
+    });
+
+
+    // ---- SIBLING TRAVERSAL ----
+
+    // siblings() - all siblings
+    $("#btnSiblings").click(function(){
+        $("#child2").siblings().addClass("sel-sibling");
+        $("#output_sibling").text("siblings() of #child2 - highlighted child1 and child3 (all siblings)");
+    });
+
+    // next() - next sibling
+    $("#btnNext").click(function(){
+        $("#child1").next().addClass("sel-sibling");
+        $("#output_sibling").text("next() of #child1 = child2 (the very next sibling)");
+    });
+
+    // nextAll() - all next siblings
+    $("#btnNextAll").click(function(){
+        $("#child1").nextAll().addClass("sel-sibling");
+        $("#output_sibling").text("nextAll() of #child1 = child2 and child3 (all siblings after it)");
+    });
+
+    // nextUntil() - next siblings until (not including) the given element
+    $("#btnNextUntil").click(function(){
+        $("#child1").nextUntil("#child3").addClass("sel-sibling");
+        $("#output_sibling").text("nextUntil(#child3) from #child1 = only child2 (between child1 and child3)");
+    });
+
+    // prev() - previous sibling
+    $("#btnPrev").click(function(){
+        $("#child3").prev().addClass("sel-sibling");
+        $("#output_sibling").text("prev() of #child3 = child2 (the previous sibling)");
+    });
+
+    // prevAll() - all previous siblings
+    $("#btnPrevAll").click(function(){
+        $("#child3").prevAll().addClass("sel-sibling");
+        $("#output_sibling").text("prevAll() of #child3 = child2 and child1 (all siblings before it)");
+    });
+
+    // prevUntil()
+    $("#btnPrevUntil").click(function(){
+        $("#child3").prevUntil("#child1").addClass("sel-sibling");
+        $("#output_sibling").text("prevUntil(#child1) from #child3 = only child2");
+    });
+
+</script>
+
+</body>
+</html>

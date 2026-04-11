@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Style Manipulation</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dark-mode {
+            background-color: #222 !important;
+            color: white !important;
+        }
+        .bordered {
+            border: 3px solid red !important;
+        }
+        .rounded {
+            border-radius: 20px !important;
+        }
+        .shadow {
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.4);
+        }
+        #demoText {
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            margin: 10px 0;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+        #colorBox {
+            width: 200px;
+            height: 100px;
+            background-color: lightblue;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+        #themeDiv {
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 15px;
+            transition: all 0.4s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="selectors.html">Selectors</a>
+        <a href="attributes.html">Attributes</a>
+        <a href="events.html">Events</a>
+        <a href="style.html">Style</a>
+        <a href="traversing.html">Traversing</a>
+        <a href="effects.html">Effects</a>
+    </nav>
+
+    <h1>jQuery Style Manipulation</h1>
+    <hr>
+
+    <!-- ===== css() ===== -->
+    <div class="section">
+        <h2>1. css() Method</h2>
+        <p>Used to get or set CSS properties directly</p>
+
+        <div id="colorBox">Color Box</div>
+
+        <button class="btn-blue" id="getColor">Get background color</button>
+        <button class="btn-green" id="setOneColor">Set one CSS property</button>
+        <button class="btn-red" id="setMultiCss">Set multiple CSS at once</button>
+        <button class="btn-orange" id="resetCss">Reset</button>
+
+        <div id="output5" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #007bff; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+
+    <!-- ===== addClass() ===== -->
+    <div class="section">
+        <h2>2. addClass() Method</h2>
+        <p>Adds one or more classes to elements</p>
+
+        <div id="demoText">This is a demo paragraph. I will get classes added to me.</div>
+
+        <button class="btn-blue" onclick="$('#demoText').addClass('bold-text')">addClass('bold-text')</button>
+        <button class="btn-green" onclick="$('#demoText').addClass('green-bg')">addClass('green-bg')</button>
+        <button class="btn-red" onclick="$('#demoText').addClass('red-text')">addClass('red-text')</button>
+        <button class="btn-purple" onclick="$('#demoText').addClass('big-font')">addClass('big-font')</button>
+        <!-- adding multiple classes at once -->
+        <button class="btn-orange" onclick="$('#demoText').addClass('bold-text red-text big-font')">Add multiple classes</button>
+    </div>
+
+    <hr>
+
+    <!-- ===== removeClass() ===== -->
+    <div class="section">
+        <h2>3. removeClass() Method</h2>
+        <p>Removes classes from elements</p>
+
+        <button class="btn-blue" onclick="$('#demoText').removeClass('bold-text')">removeClass('bold-text')</button>
+        <button class="btn-green" onclick="$('#demoText').removeClass('green-bg')">removeClass('green-bg')</button>
+        <button class="btn-red" onclick="$('#demoText').removeClass('red-text')">removeClass('red-text')</button>
+        <button class="btn-purple" onclick="$('#demoText').removeClass('big-font')">removeClass('big-font')</button>
+        <!-- remove all classes -->
+        <button class="btn-orange" onclick="$('#demoText').removeClass()">Remove all classes</button>
+    </div>
+
+    <hr>
+
+    <!-- ===== toggleClass() ===== -->
+    <div class="section">
+        <h2>4. toggleClass() Method</h2>
+        <p>Adds class if not present, removes if present - good for theme switching</p>
+
+        <div id="themeDiv">
+            <p>Click toggle buttons to change my appearance!</p>
+            <p>Current mode: <span id="modeLabel">Light</span></p>
+        </div>
+
+        <button class="btn-blue" id="toggleDark">toggleClass('dark-mode')</button>
+        <button class="btn-red" id="toggleBorder">toggleClass('bordered')</button>
+        <button class="btn-green" id="toggleRound">toggleClass('rounded')</button>
+        <button class="btn-orange" id="toggleShadow">toggleClass('shadow')</button>
+    </div>
+
+    <hr>
+
+    <!-- ===== hasClass() ===== -->
+    <div class="section">
+        <h2>5. hasClass() Method</h2>
+        <p>Returns true or false - checks if element has a class</p>
+
+        <div id="checkDiv" class="bold-text green-bg" style="padding:10px; border-radius:5px;">
+            I have classes: bold-text, green-bg
+        </div>
+        <br>
+
+        <button class="btn-blue" id="checkBold">hasClass('bold-text')?</button>
+        <button class="btn-green" id="checkGreen">hasClass('green-bg')?</button>
+        <button class="btn-red" id="checkRed">hasClass('red-text')?</button>
+
+        <div id="output6" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #28a745; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+
+    <!-- ===== Hover color change demo ===== -->
+    <div class="section">
+        <h2>6. Hover Effect using css()</h2>
+        <p>Changing colors on hover using jQuery css() method</p>
+
+        <div class="hover-box" id="hb1">Hover over me - Box 1</div>
+        <div class="hover-box" id="hb2">Hover over me - Box 2</div>
+        <div class="hover-box" id="hb3">Hover over me - Box 3</div>
+    </div>
+
+    <hr>
+    <p style="text-align:center; color:gray; font-size:13px;">jQuery Lab - Style Manipulation Page</p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+
+    // ---- css() ----
+
+    $("#getColor").click(function(){
+        var color = $("#colorBox").css("background-color");
+        $("#output5").text("background-color = " + color);
+    });
+
+    $("#setOneColor").click(function(){
+        // setting single property
+        $("#colorBox").css("background-color", "tomato");
+        $("#output5").text("Set background-color to tomato");
+    });
+
+    $("#setMultiCss").click(function(){
+        // setting multiple properties at once using object
+        $("#colorBox").css({
+            "background-color": "#6f42c1",
+            "color": "white",
+            "font-size": "18px",
+            "border-radius": "50px"
+        });
+        $("#output5").text("Set multiple CSS properties at once");
+    });
+
+    $("#resetCss").click(function(){
+        $("#colorBox").css({
+            "background-color": "lightblue",
+            "color": "black",
+            "font-size": "14px",
+            "border-radius": "6px"
+        });
+        $("#output5").text("Reset done");
+    });
+
+
+    // ---- toggleClass() ----
+
+    $("#toggleDark").click(function(){
+        $("#themeDiv").toggleClass("dark-mode");
+        // check and update label
+        if($("#themeDiv").hasClass("dark-mode")){
+            $("#modeLabel").text("Dark");
+        } else {
+            $("#modeLabel").text("Light");
+        }
+    });
+
+    $("#toggleBorder").click(function(){
+        $("#themeDiv").toggleClass("bordered");
+    });
+
+    $("#toggleRound").click(function(){
+        $("#themeDiv").toggleClass("rounded");
+    });
+
+    $("#toggleShadow").click(function(){
+        $("#themeDiv").toggleClass("shadow");
+    });
+
+
+    // ---- hasClass() ----
+
+    $("#checkBold").click(function(){
+        var result = $("#checkDiv").hasClass("bold-text");
+        $("#output6").text("hasClass('bold-text') = " + result);
+    });
+
+    $("#checkGreen").click(function(){
+        var result = $("#checkDiv").hasClass("green-bg");
+        $("#output6").text("hasClass('green-bg') = " + result);
+    });
+
+    $("#checkRed").click(function(){
+        var result = $("#checkDiv").hasClass("red-text");
+        $("#output6").text("hasClass('red-text') = " + result + " (this class is not added)");
+    });
+
+
+    // ---- hover color change ----
+
+    $("#hb1").hover(
+        function(){ $(this).css("background-color", "salmon"); },
+        function(){ $(this).css("background-color", "lightblue"); }
+    );
+
+    $("#hb2").hover(
+        function(){ $(this).css("background-color", "lightgreen"); },
+        function(){ $(this).css("background-color", "lightblue"); }
+    );
+
+    $("#hb3").hover(
+        function(){ $(this).css("background-color", "plum"); },
+        function(){ $(this).css("background-color", "lightblue"); }
+    );
+
+</script>
+
+</body>
+</html>

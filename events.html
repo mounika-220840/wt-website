@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        #eventLog {
+            background: #222;
+            color: #00ff88;
+            font-family: monospace;
+            font-size: 13px;
+            padding: 10px;
+            height: 120px;
+            overflow-y: auto;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+        #hoverBox {
+            width: 150px;
+            height: 80px;
+            background: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        #keyBox {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            margin: 8px 0;
+        }
+    </style>
+</div>
+</head>
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="selectors.html">Selectors</a>
+        <a href="attributes.html">Attributes</a>
+        <a href="events.html">Events</a>
+        <a href="style.html">Style</a>
+        <a href="traversing.html">Traversing</a>
+        <a href="effects.html">Effects</a>
+    </nav>
+
+    <h1>jQuery Event Handling</h1>
+    <hr>
+
+    <!-- Event Log -->
+    <div class="section">
+        <h3>Event Log (shows all events below)</h3>
+        <div id="eventLog">-- events will show here --</div>
+        <button class="btn-red" onclick="$('#eventLog').html('-- cleared --')">Clear Log</button>
+    </div>
+
+    <!-- ===== MOUSE EVENTS ===== -->
+    <div class="section">
+        <h2>1. Mouse Events</h2>
+
+        <div id="hoverBox">Hover / Click me</div>
+
+        <!-- click -->
+        <button class="btn-blue" id="btnClick">click()</button>
+        <!-- dblclick -->
+        <button class="btn-green" id="btnDbl">dblclick()</button>
+        <!-- mousedown -->
+        <button class="btn-red" id="btnMouseDown">mousedown()</button>
+        <!-- mouseup -->
+        <button class="btn-orange" id="btnMouseUp">mouseup()</button>
+
+        <p style="color:gray; font-size:13px; margin-top:8px;">Also try hovering the blue box above to see mouseenter, mouseleave, hover events</p>
+    </div>
+
+    <hr>
+
+    <!-- ===== KEYBOARD EVENTS ===== -->
+    <div class="section">
+        <h2>2. Keyboard Events</h2>
+        <p>Type in the box below:</p>
+
+        <input type="text" id="keyBox" placeholder="Type here to see keyboard events...">
+
+        <p style="font-size:13px; color:gray;">keydown = fires when key is pressed down<br>
+        keyup = fires when key is released<br>
+        keypress = fires when character key is pressed</p>
+    </div>
+
+    <hr>
+
+    <!-- ===== FORM EVENTS ===== -->
+    <div class="section">
+        <h2>3. Form Events</h2>
+
+        <form id="myForm" style="margin-bottom:10px;">
+            <div style="margin-bottom:10px;">
+                <label>Name:</label><br>
+                <input type="text" id="formName" placeholder="Enter name" style="width:250px; margin-top:4px;">
+            </div>
+            <div style="margin-bottom:10px;">
+                <label>Email:</label><br>
+                <input type="email" id="formEmail" placeholder="Enter email" style="width:250px; margin-top:4px;">
+            </div>
+            <div style="margin-bottom:10px;">
+                <label>Course:</label><br>
+                <select id="formSelect" style="padding:7px; border:1px solid #ccc; border-radius:4px; width:258px; margin-top:4px;">
+                    <option value="">-- select --</option>
+                    <option value="btech">B.Tech</option>
+                    <option value="mca">MCA</option>
+                    <option value="bca">BCA</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-blue">Submit Form</button>
+        </form>
+
+        <p style="font-size:13px; color:gray;">Click on fields and leave them to see focus and blur events</p>
+    </div>
+
+    <hr>
+
+    <!-- ===== on() and off() ===== -->
+    <div class="section">
+        <h2>4. on() and off() Methods</h2>
+        <p>on() is used to attach events, off() is used to remove them</p>
+
+        <button class="btn-blue" id="dynamicBtn">Click me (event attached with on())</button>
+        <button class="btn-green" id="attachEvent">Attach click event using on()</button>
+        <button class="btn-red" id="detachEvent">Remove click event using off()</button>
+
+        <div style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #007bff; min-height:30px; font-size:14px;" id="onOffOutput">
+            click the buttons above
+        </div>
+    </div>
+
+    <hr>
+    <p style="text-align:center; color:gray; font-size:13px;">jQuery Lab - Events Page</p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+
+    // helper function to log events
+    function logEvent(msg) {
+        var time = new Date().toLocaleTimeString();
+        $("#eventLog").append("<br>[" + time + "] " + msg);
+        // scroll to bottom
+        $("#eventLog").scrollTop($("#eventLog")[0].scrollHeight);
+    }
+
+    // ---- Mouse Events ----
+
+    // click()
+    $("#btnClick").click(function(){
+        logEvent("click() fired on button");
+    });
+
+    // dblclick()
+    $("#btnDbl").dblclick(function(){
+        logEvent("dblclick() fired - double clicked!");
+    });
+
+    // mousedown()
+    $("#btnMouseDown").mousedown(function(){
+        logEvent("mousedown() - mouse button pressed down");
+    });
+
+    // mouseup()
+    $("#btnMouseUp").mouseup(function(){
+        logEvent("mouseup() - mouse button released");
+    });
+
+    // mouseenter() on the blue box
+    $("#hoverBox").mouseenter(function(){
+        $(this).css("background-color", "#0056b3");
+        logEvent("mouseenter() - mouse entered the box");
+    });
+
+    // mouseleave()
+    $("#hoverBox").mouseleave(function(){
+        $(this).css("background-color", "#007bff");
+        logEvent("mouseleave() - mouse left the box");
+    });
+
+    // hover() - shorthand for mouseenter + mouseleave
+    // already covered above, but showing hover() method too
+    $("#hoverBox").hover(
+        function(){ logEvent("hover() in - entered"); },
+        function(){ logEvent("hover() out - left"); }
+    );
+
+    // click on hoverbox
+    $("#hoverBox").click(function(){
+        logEvent("click() on the blue hover box");
+    });
+
+
+    // ---- Keyboard Events ----
+
+    // keydown
+    $("#keyBox").keydown(function(e){
+        logEvent("keydown() - key pressed: " + e.key);
+    });
+
+    // keyup
+    $("#keyBox").keyup(function(e){
+        logEvent("keyup() - key released: " + e.key);
+    });
+
+    // keypress - note: deprecated in newer browsers but still works
+    $("#keyBox").keypress(function(e){
+        logEvent("keypress() - char key: " + e.key);
+    });
+
+
+    // ---- Form Events ----
+
+    // focus
+    $("#formName").focus(function(){
+        logEvent("focus() - Name field focused");
+        $(this).css("border-color", "#007bff");
+    });
+
+    // blur
+    $("#formName").blur(function(){
+        logEvent("blur() - Name field lost focus");
+        $(this).css("border-color", "#ccc");
+    });
+
+    $("#formEmail").focus(function(){
+        logEvent("focus() - Email field focused");
+    });
+
+    $("#formEmail").blur(function(){
+        logEvent("blur() - Email field lost focus");
+    });
+
+    // change() on select
+    $("#formSelect").change(function(){
+        var val = $(this).val();
+        logEvent("change() - Select changed to: " + val);
+    });
+
+    // submit()
+    $("#myForm").submit(function(e){
+        e.preventDefault(); // stop page reload
+        var name = $("#formName").val();
+        var email = $("#formEmail").val();
+        logEvent("submit() - Form submitted! Name: " + name + ", Email: " + email);
+    });
+
+
+    // ---- on() and off() ----
+
+    // attaching event with on()
+    function myClickHandler(){
+        $("#onOffOutput").text("Button clicked! (event fired using on())");
+        logEvent("on() click event fired");
+    }
+
+    // attach by default
+    $("#dynamicBtn").on("click", myClickHandler);
+
+    $("#attachEvent").click(function(){
+        $("#dynamicBtn").on("click", myClickHandler);
+        $("#onOffOutput").text("Click event attached using on()");
+        logEvent("Event attached using on()");
+    });
+
+    $("#detachEvent").click(function(){
+        $("#dynamicBtn").off("click");
+        $("#onOffOutput").text("Click event removed using off() - button click won't work now");
+        logEvent("Event removed using off()");
+    });
+
+</script>
+
+</body>
+</html>

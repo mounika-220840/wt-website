@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Selectors</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* just some extra styles for this page */
+        .item { padding: 6px 10px; margin: 3px 0; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        .selected-highlight { background-color: lightcoral !important; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="selectors.html">Selectors</a>
+        <a href="attributes.html">Attributes</a>
+        <a href="events.html">Events</a>
+        <a href="style.html">Style</a>
+        <a href="traversing.html">Traversing</a>
+        <a href="effects.html">Effects</a>
+    </nav>
+
+    <h1>jQuery Selectors</h1>
+    <p style="text-align:center; color:gray;">Different types of selectors in jQuery</p>
+    <hr>
+
+    <!-- ===== BASIC SELECTORS ===== -->
+    <h2>1. Basic Selectors</h2>
+
+    <div class="section">
+        <h3>Element Selector - $("p")</h3>
+        <p class="item" id="para1">This is paragraph 1</p>
+        <p class="item" id="para2">This is paragraph 2</p>
+        <p class="item myclass" id="para3">This is paragraph 3 (has class myclass)</p>
+        <button class="btn-blue" id="btnElement">Select all &lt;p&gt; elements</button>
+        <button class="btn-green" id="btnId">Select by ID (#para1)</button>
+        <button class="btn-red" id="btnClass">Select by Class (.myclass)</button>
+        <button class="btn-orange" id="btnMultiple">Select p, button together</button>
+        <button class="btn-purple" id="btnReset1">Reset</button>
+        <div id="output"></div>
+    </div>
+
+    <hr>
+
+    <!-- ===== HIERARCHY SELECTORS ===== -->
+    <h2>2. Hierarchy Selectors</h2>
+
+    <div class="section">
+        <!-- structure for hierarchy demo -->
+        <div id="parentDiv" style="background:#f0f0f0; padding:10px; border:1px solid #ccc;">
+            <p class="item hier-item">Direct child paragraph 1</p>
+            <p class="item hier-item">Direct child paragraph 2</p>
+            <div style="background:#ddd; padding:8px; margin:5px 0;">
+                <p class="item nested-item">Nested paragraph (not direct child)</p>
+                <span class="item span-item">I am a span inside div</span>
+            </div>
+            <span class="item span-item">Direct child span</span>
+        </div>
+
+        <br>
+        <!-- parent child = all descendants -->
+        <button class="btn-blue" onclick="$('#parentDiv p').addClass('selected-highlight')">parent child - all &lt;p&gt; inside div</button>
+        <!-- parent > child = only direct children -->
+        <button class="btn-green" onclick="$('#parentDiv > p').addClass('selected-highlight')">parent &gt; child - direct &lt;p&gt; only</button>
+        <!-- prev + next -->
+        <button class="btn-red" onclick="$('#parentDiv > p:first + p').addClass('selected-highlight')">prev + next</button>
+        <!-- prev ~ siblings -->
+        <button class="btn-orange" onclick="$('#parentDiv > p:first ~ span').addClass('selected-highlight')">prev ~ siblings (span after p)</button>
+        <button class="btn-purple" onclick="$('#parentDiv .item').removeClass('selected-highlight')">Reset</button>
+    </div>
+
+    <hr>
+
+    <!-- ===== FILTER SELECTORS ===== -->
+    <h2>3. Filter Selectors</h2>
+
+    <div class="section">
+        <ul id="filterList" style="list-style:none; padding:0;">
+            <li class="item">Item 0 (index 0)</li>
+            <li class="item">Item 1 (index 1)</li>
+            <li class="item">Item 2 (index 2)</li>
+            <li class="item">Item 3 (index 3)</li>
+            <li class="item">Item 4 (index 4)</li>
+            <li class="item">Item 5 (index 5)</li>
+        </ul>
+
+        <button class="btn-blue" onclick="$('#filterList li:first').addClass('selected-highlight')">:first</button>
+        <button class="btn-green" onclick="$('#filterList li:last').addClass('selected-highlight')">:last</button>
+        <button class="btn-red" onclick="$('#filterList li:eq(2)').addClass('selected-highlight')">:eq(2)</button>
+        <button class="btn-orange" onclick="$('#filterList li:even').addClass('selected-highlight')">:even</button>
+        <button class="btn-purple" onclick="$('#filterList li:odd').addClass('selected-highlight')">:odd</button>
+        <button class="btn-blue" onclick="$('#filterList li:not(:first)').addClass('selected-highlight')">:not(:first)</button>
+        <button class="btn-red" onclick="$('#filterList li').removeClass('selected-highlight')">Reset</button>
+    </div>
+
+    <hr>
+
+    <!-- ===== ATTRIBUTE SELECTORS ===== -->
+    <h2>4. Attribute Selectors</h2>
+
+    <div class="section">
+        <div id="attrArea">
+            <p class="item" data-type="fruit">Apple (data-type="fruit")</p>
+            <p class="item" data-type="vegetable">Carrot (data-type="vegetable")</p>
+            <p class="item" data-name="mango-fruit">Mango (data-name="mango-fruit")</p>
+            <p class="item" data-code="code123">code123 item</p>
+            <p class="item" data-info="this has jquery inside">jQuery mention item</p>
+        </div>
+
+        <!-- [attribute] - has the attribute -->
+        <button class="btn-blue" onclick="$('#attrArea p[data-type]').addClass('selected-highlight')">[data-type] exists</button>
+        <!-- [attribute=value] - exact match -->
+        <button class="btn-green" onclick="$('#attrArea p[data-type=fruit]').addClass('selected-highlight')">[data-type=fruit]</button>
+        <!-- [attribute^=value] - starts with -->
+        <button class="btn-red" onclick="$('#attrArea p[data-name^=mango]').addClass('selected-highlight')">[data-name^=mango] starts with</button>
+        <!-- [attribute$=value] - ends with -->
+        <button class="btn-orange" onclick="$('#attrArea p[data-code$=123]').addClass('selected-highlight')">[data-code$=123] ends with</button>
+        <!-- [attribute*=value] - contains -->
+        <button class="btn-purple" onclick="$('#attrArea p[data-info*=jquery]').addClass('selected-highlight')">[data-info*=jquery] contains</button>
+        <button class="btn-red" onclick="$('#attrArea p').removeClass('selected-highlight')">Reset</button>
+    </div>
+
+    <hr>
+    <p style="text-align:center; color:gray; font-size:13px;">jQuery Lab - Selectors Page</p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    // basic selectors demo
+    $("#btnElement").click(function(){
+        $("p.item").addClass("selected-highlight");
+        $("#output").text("Selected all <p> elements");
+    });
+
+    $("#btnId").click(function(){
+        $("#para1").addClass("selected-highlight");
+        $("#output").text("Selected element with id = para1");
+    });
+
+    $("#btnClass").click(function(){
+        $(".myclass").addClass("selected-highlight");
+        $("#output").text("Selected elements with class = myclass");
+    });
+
+    // multiple selectors
+    $("#btnMultiple").click(function(){
+        $("p.item, button").addClass("selected-highlight");
+        $("#output").text("Selected p and button elements together");
+    });
+
+    $("#btnReset1").click(function(){
+        $(".item").removeClass("selected-highlight");
+        $("button").removeClass("selected-highlight");
+        $("#output").text("Reset done");
+    });
+</script>
+
+</body>
+</html>

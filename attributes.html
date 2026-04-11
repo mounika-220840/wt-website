@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Attributes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="selectors.html">Selectors</a>
+        <a href="attributes.html">Attributes</a>
+        <a href="events.html">Events</a>
+        <a href="style.html">Style</a>
+        <a href="traversing.html">Traversing</a>
+        <a href="effects.html">Effects</a>
+    </nav>
+
+    <h1>jQuery Attribute Methods</h1>
+    <hr>
+
+    <!-- ===== attr() ===== -->
+    <div class="section">
+        <h2>1. attr() - Get / Set Attribute</h2>
+        <p>Used to get or set the value of an attribute</p>
+
+        <img id="myImg" src="https://via.placeholder.com/150x100/007bff/white?text=Image+1" alt="demo image" style="display:block; margin:10px 0; border-radius:5px;">
+
+        <button class="btn-blue" id="getAttr">Get src of image</button>
+        <button class="btn-green" id="changeImg">Change image src</button>
+        <button class="btn-orange" id="setAlt">Set alt attribute</button>
+        <button class="btn-red" id="getAlt">Get alt attribute</button>
+
+        <div id="output1" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #007bff; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+
+    <!-- ===== removeAttr() ===== -->
+    <div class="section">
+        <h2>2. removeAttr() - Remove an Attribute</h2>
+        <p>Removes the specified attribute from the element</p>
+
+        <a id="myLink" href="https://www.google.com" target="_blank" style="color:blue;">Click me - I am a link (has href)</a>
+        <br><br>
+
+        <button class="btn-blue" id="getHref">Get href value</button>
+        <button class="btn-red" id="removeHref">removeAttr(href) - remove link</button>
+        <button class="btn-green" id="addHrefBack">Add href back</button>
+
+        <div id="output2" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #28a745; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+
+    <!-- ===== prop() ===== -->
+    <div class="section">
+        <h2>3. prop() - Get / Set Property</h2>
+        <p>prop() is used for boolean properties like disabled, checked etc.</p>
+
+        <label><input type="checkbox" id="myCheckbox"> I agree to terms</label>
+        <br><br>
+
+        <label><input type="checkbox" id="checkbox2"> Subscribe to newsletter</label>
+        <br><br>
+
+        <input type="text" id="myInput" placeholder="type something..." value="">
+        <br><br>
+
+        <button class="btn-blue" id="checkProp">Check if checkbox is checked</button>
+        <button class="btn-green" id="checkIt">prop(checked, true) - check it</button>
+        <button class="btn-red" id="disableInput">prop(disabled, true) - disable input</button>
+        <button class="btn-orange" id="enableInput">prop(disabled, false) - enable input</button>
+
+        <div id="output3" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #dc3545; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+
+    <!-- ===== val() ===== -->
+    <div class="section">
+        <h2>4. val() - Get / Set Value of Form Elements</h2>
+        <p>Used to get or set the value of input fields</p>
+
+        <input type="text" id="nameInput" placeholder="Enter your name" style="display:block; margin:8px 0;">
+        <input type="text" id="cityInput" placeholder="Enter your city" style="display:block; margin:8px 0;">
+
+        <select id="mySelect" style="padding:7px; border:1px solid #ccc; border-radius:4px; margin:5px 0;">
+            <option value="">-- select a course --</option>
+            <option value="btech">B.Tech</option>
+            <option value="mtech">M.Tech</option>
+            <option value="bca">BCA</option>
+        </select>
+
+        <br>
+        <button class="btn-blue" id="getName">Get name value</button>
+        <button class="btn-green" id="setName">Set name value</button>
+        <button class="btn-red" id="clearAll">Clear all inputs</button>
+        <button class="btn-orange" id="getSelect">Get selected option</button>
+
+        <div id="output4" style="background:#e9ecef; padding:8px; margin-top:8px; border-left:4px solid #6f42c1; min-height:30px; font-size:14px;"></div>
+    </div>
+
+    <hr>
+    <p style="text-align:center; color:gray; font-size:13px;">jQuery Lab - Attributes Page</p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+
+    // ---- attr() examples ----
+
+    $("#getAttr").click(function(){
+        var src = $("#myImg").attr("src");
+        $("#output1").text("src = " + src);
+    });
+
+    $("#changeImg").click(function(){
+        // changing image source using attr()
+        $("#myImg").attr("src", "https://via.placeholder.com/150x100/28a745/white?text=Image+2");
+        $("#output1").text("Image src changed!");
+    });
+
+    $("#setAlt").click(function(){
+        $("#myImg").attr("alt", "This is my demo image");
+        $("#output1").text("alt attribute set to: This is my demo image");
+    });
+
+    $("#getAlt").click(function(){
+        var alt = $("#myImg").attr("alt");
+        $("#output1").text("alt = " + alt);
+    });
+
+
+    // ---- removeAttr() examples ----
+
+    $("#getHref").click(function(){
+        var href = $("#myLink").attr("href");
+        $("#output2").text("href = " + href);
+    });
+
+    $("#removeHref").click(function(){
+        $("#myLink").removeAttr("href");
+        $("#output2").text("href attribute removed! Link no longer works.");
+    });
+
+    $("#addHrefBack").click(function(){
+        $("#myLink").attr("href", "https://www.google.com");
+        $("#output2").text("href added back!");
+    });
+
+
+    // ---- prop() examples ----
+
+    $("#checkProp").click(function(){
+        var isChecked = $("#myCheckbox").prop("checked");
+        $("#output3").text("Checkbox checked = " + isChecked);
+    });
+
+    $("#checkIt").click(function(){
+        $("#myCheckbox").prop("checked", true);
+        $("#output3").text("Checkbox is now checked using prop()");
+    });
+
+    $("#disableInput").click(function(){
+        $("#myInput").prop("disabled", true);
+        $("#output3").text("Input disabled!");
+    });
+
+    $("#enableInput").click(function(){
+        $("#myInput").prop("disabled", false);
+        $("#output3").text("Input enabled!");
+    });
+
+
+    // ---- val() examples ----
+
+    $("#getName").click(function(){
+        var name = $("#nameInput").val();
+        $("#output4").text("Name entered: " + name);
+    });
+
+    $("#setName").click(function(){
+        // setting a value using val()
+        $("#nameInput").val("John Doe");
+        $("#output4").text("Name set to John Doe using val()");
+    });
+
+    $("#clearAll").click(function(){
+        $("#nameInput").val("");
+        $("#cityInput").val("");
+        $("#output4").text("All fields cleared");
+    });
+
+    $("#getSelect").click(function(){
+        var selected = $("#mySelect").val();
+        $("#output4").text("Selected: " + selected);
+    });
+
+</script>
+
+</body>
+</html>
